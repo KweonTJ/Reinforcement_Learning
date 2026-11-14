@@ -1,0 +1,9 @@
+﻿configuration,buffer_size,batch_size,sync_interval,num_seeds,last50_mean,greedy30_validation_mean,greedy30_std_between_seeds,greedy30_holdout_mean
+Baseline,10000,32,20,3,166.0467,155.5444,11.222,151.5889
+buffer_size=1000,1000,32,20,3,115.3867,93.1778,56.8865,
+buffer_size=50000,50000,32,20,3,155.12,136.5,8.1119,
+batch_size=16,10000,16,20,3,176.7067,181.0889,14.1411,182.8
+batch_size=64,10000,64,20,3,163.36,159.3889,41.4546,
+sync_interval=5,10000,32,5,3,163.1,162.6,33.0779,
+sync_interval=50,10000,32,50,3,118.2133,141.7667,41.097,
+Combined best parameters,10000,16,5,3,167.8733,152.9556,8.5341,
