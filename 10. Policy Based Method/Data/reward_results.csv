@@ -1,0 +1,5 @@
+﻿experiment,seed,gamma,lr_pi,lr_v,shaping,episodes,train_last100_reward,train_last100_success,eval_greedy_mean_reward,eval_greedy_success,eval_stochastic_mean_reward,eval_stochastic_success
+shaping_none,42,0.995,0.0002,0.0005,none,1200,-200.0,0.0,-200.0,0.0,-200.0,0.0
+shaping_velocity,42,0.995,0.0002,0.0005,velocity,1200,-136.68,1.0,-135.4,1.0,-137.333,1.0
+shaping_goal,42,0.995,0.0002,0.0005,goal,1200,-200.0,0.0,-200.0,0.0,-200.0,0.0
+shaping_both,42,0.995,0.0002,0.0005,both,1200,-120.82,1.0,-117.067,1.0,-114.967,1.0
