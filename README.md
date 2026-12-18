@@ -1,147 +1,99 @@
-# Reinforcement_Learning
+# Reinforcement Learning
 
-- 강화학습(Reinforcement Learning)의 주요 개념과 알고리즘을 학습하고 Python으로 구현한 실습 저장소.
-- 학습 주제: Sequential Decision Making → MDP → Bellman Equation → DP → MC → TD → Neural Network.
-- 구성: Jupyter Notebook·Python 코드, 실험 그래프, 주차별 과제 보고서(PDF/PPTX).
+Python과 DeZero를 활용하여 강화학습의 기초 개념부터 가치 기반 및 정책 기반 알고리즘까지 학습하고, GridWorld, CartPole, MountainCar 환경에서 정책 학습 및 성능 비교를 실습한 프로젝트입니다.
 
-# 단원 설명
+## 1. Project Overview
 
-## 1. Introduction
+- **목적:** 강화학습의 주요 알고리즘 구현 및 학습 성능 분석
+- **개발 언어:** Python
+- **주요 기술:** NumPy, pandas, Matplotlib, DeZero, Gymnasium
+- **학습 분야:** MDP, Bellman Equation, Dynamic Programming, Monte Carlo, TD Learning, Deep Reinforcement Learning
+- **실행 환경:** Jupyter Notebook 및 Python
+- **실습 환경:** Multi-Armed Bandit, GridWorld, CartPole-v0, MountainCar-v0
 
-- 강화학습: 에이전트가 환경과 상호작용하며 보상을 최대화하는 행동 정책을 학습하는 방법.
-- 주요 구성 요소: Agent, Environment, State, Action, Reward, Policy, Return.
-- 목표: 할인 누적 보상의 기댓값을 최대화하는 정책 탐색.
-- 별도 실습 폴더 없이 이후 단원에서 핵심 개념을 단계적으로 구현.
+## 2. Key Features
 
-## 2. Sequencial Decision Making
+- **Fundamentals & Tabular Methods**
+  - Multi-Armed Bandit 기반 탐색 및 활용 전략 비교
+  - MDP 및 Bellman Equation 기반 가치 함수 이해
+  - Policy Evaluation, Policy Iteration, Value Iteration 구현
+  - Monte Carlo Prediction 및 Control, SARSA, Q-Learning 실습
+- **Deep Reinforcement Learning**
+  - DeZero 기반 신경망 순전파·역전파 및 가치 함수 근사
+  - 경험 재생 및 타깃 네트워크를 적용한 DQN 구현
+  - Actor-Critic 기반 MountainCar 정책 및 가치 함수 학습
+- **Performance Evaluation**
+  - 학습률, 할인율, 탐색 확률 및 신경망 깊이에 따른 성능 비교
+  - DQN 경험 재생 버퍼, 미니배치 크기 및 타깃 네트워크 동기화 주기 분석
+  - Actor-Critic 보상 설계, 학습률 및 할인율 변화 실험
+  - 학습 곡선, 성공률, 정책 히트맵, 체크포인트 및 실험 결과 CSV 관리
 
-### Multi-Armed Bandit
+## 3. Source Code
 
-- 여러 행동(슬롯머신) 중 누적 보상이 커지는 행동을 선택하는 순차적 의사결정 문제.
-- 탐색(Exploration)과 활용(Exploitation)의 균형을 ε-greedy 정책으로 조정.
-- 표본평균 기반 행동 가치 Q(a) 추정 및 비정상 환경에서 고정 학습률 α 적용.
+### Sequential Decision Making
 
-### 실습 파일
+- [`bandit.ipynb`](2.%20Sequencial%20Decision%20Making/bandit.ipynb): ε-greedy 기반 Multi-Armed Bandit
+- [`bandit_avg.ipynb`](2.%20Sequencial%20Decision%20Making/bandit_avg.ipynb): 반복 실험 및 평균 승률 비교
+- [`non_stationary.ipynb`](2.%20Sequencial%20Decision%20Making/non_stationary.ipynb): 비정상 보상 환경에서 표본평균과 고정 학습률 비교
+- [`실험 그래프 및 과제 자료`](2.%20Sequencial%20Decision%20Making)
 
-- [`bandit.ipynb`](./2.%20Sequencial%20Decision%20Making/bandit.ipynb): 10-armed Bandit, ε-greedy 행동 선택, Q값 갱신, 누적 보상·승률 그래프.
-- [`bandit_avg.ipynb`](./2.%20Sequencial%20Decision%20Making/bandit_avg.ipynb): 200회 반복 실험으로 평균 승률 계산 및 ε 변화 실험.
-- [`non_stationary.ipynb`](./2.%20Sequencial%20Decision%20Making/non_stationary.ipynb): 변화하는 보상 확률에서 표본평균과 고정 α 방식 비교.
-- **과제·결과**: [`2주차 Homework.pdf`](./2.%20Sequencial%20Decision%20Making/2주차%20Homework.pdf), 실험별 PDF·PNG.
+### Markov Decision Process & Bellman Equation
 
-## 3. Markov Decision Process
-
-### Markov Decision Process
-
-- 마르코프 성질: 현재 상태와 행동이 주어지면 다음 상태의 확률은 이전 이력에 추가로 의존하지 않음.
-- 상태 공간 S, 행동 공간 A, 전이 확률 P, 보상 함수 R, 할인율 γ로 환경 모델 정의.
-- 유한 MDP에서는 상태와 행동 공간을 유한 집합으로 구성.
-
-### Value Function
-
-- 가치 함수: 특정 상태 또는 상태-행동 쌍에서 앞으로 얻을 Return의 기댓값.
-- State Value Function V(s): 상태 s에서 정책을 따를 때의 기대 누적 보상.
-- Action Value Function Q(s,a): 상태 s에서 행동 a를 수행한 뒤 정책을 따를 때의 기대 누적 보상.
-
-### 과제 자료
-
-- [`3주차 Homework.pdf`](./3.%20Markov%20Decision%20Process/3주차%20Homework.pdf) / [`PPTX`](./3.%20Markov%20Decision%20Process/3주차%20Homework.pptx): MDP 및 가치 함수 관련 개념·수식 정리.
-- 해당 단원은 개념·과제 자료 중심으로 구성되며 별도 실행 코드는 없음.
-
-## 4. Bellman Equation
-
-### Bellman Equation
-
-- 가치 함수를 현재 보상과 다음 상태의 가치로 재귀적으로 표현하는 관계식.
-- 주어진 정책의 가치 평가에 활용하며 DP·TD 알고리즘의 기초가 됨.
-
-### Bellman Optimality Equation
-
-- 현재 상태에서 선택할 수 있는 행동 중 기대 누적 보상을 최대화하는 최적 가치 관계식.
-- Value Iteration과 Q-Learning의 갱신식에 활용.
-- 별도 단원 폴더는 없으며 [MDP](./3.%20Markov%20Decision%20Process/) 및 [DP 실습](./5.%20Dynamic%20Programing/)과 연결.
-
-## 5. Dynamic Programming
+- [`3주차 Homework.pdf`](3.%20Markov%20Decision%20Process/3%EC%A3%BC%EC%B0%A8%20Homework.pdf): MDP, 가치 함수 및 Bellman Equation 관련 개념·수식 정리
 
 ### Dynamic Programming
 
-- 환경의 상태 전이·보상 모델을 활용해 가치 함수와 정책을 반복적으로 갱신.
-- Policy Evaluation: 주어진 정책에 대한 V(s) 계산.
-- Policy Iteration: 정책 평가와 탐욕적 정책 개선 반복.
-- Value Iteration: Bellman 최적성 방정식으로 V(s)를 갱신한 뒤 최적 정책 도출.
-
-### 실습 파일
-
-- [`policy_eval.py`](./5.%20Dynamic%20Programing/policy_eval.py): 무작위 정책의 상태 가치 함수 반복 평가.
-- [`policy_iter.py`](./5.%20Dynamic%20Programing/policy_iter.py): 정책 평가·개선 반복 및 GridWorld 정책 시각화.
-- [`value_iter.ipynb`](./5.%20Dynamic%20Programing/value_iter.ipynb): 가치 반복의 수렴 과정·반복 횟수 출력, 최종 가치·정책 시각화.
-- [`common/`](./5.%20Dynamic%20Programing/common/): GridWorld 환경 및 렌더링 코드.
-- **실험 설정**: γ=0.9, 수렴 임계값 0.001; `practice 1/`에 단계별 결과 이미지 보관.
-- **과제·결과**: [`4주차 Homework.pdf`](./5.%20Dynamic%20Programing/4주차%20Homework.pdf) / [`PPTX`](./5.%20Dynamic%20Programing/4주차%20Homework.pptx).
-
-## 6. Monte Carlo Method
+- [`gridworld.ipynb`](5.%20Dynamic%20Programing/gridworld.ipynb): GridWorld 환경 실습
+- [`policy_eval.py`](5.%20Dynamic%20Programing/policy_eval.py) / [`policy_eval.ipynb`](5.%20Dynamic%20Programing/policy_eval.ipynb): 정책 평가
+- [`policy_iter.py`](5.%20Dynamic%20Programing/policy_iter.py) / [`policy_iter.ipynb`](5.%20Dynamic%20Programing/policy_iter.ipynb): 정책 평가 및 개선
+- [`value_iter.ipynb`](5.%20Dynamic%20Programing/value_iter.ipynb): 가치 반복 및 최적 정책 시각화
+- [`실험 그래프 및 과제 자료`](5.%20Dynamic%20Programing)
 
 ### Monte Carlo Method
 
-- 에피소드에서 실제로 관측한 Return을 이용해 가치 함수를 추정하는 샘플 기반 학습 방법.
-- Return을 에피소드 종료 후 역방향으로 계산하여 상태·행동 가치를 갱신.
+- [`mc_eval.ipynb`](6.%20Monte%20Carlo%20Method/mc_eval.ipynb): 에피소드 기반 정책 평가
+- [`mc_control_alpha.ipynb`](6.%20Monte%20Carlo%20Method/mc_control_alpha.ipynb): 학습률 변화에 따른 Monte Carlo Control 실험
+- [`mc_control_epsilon.ipynb`](6.%20Monte%20Carlo%20Method/mc_control_epsilon.ipynb): 탐색 확률 변화에 따른 학습 성능 분석
+- [`실험 그래프 및 과제 자료`](6.%20Monte%20Carlo%20Method)
 
-### Monte Carlo Prediction / Control
+### Temporal Difference Method
 
-- Prediction: 정책을 고정한 상태에서 V(s) 추정.
-- Control: Q(s,a)를 갱신하고 ε-greedy 정책을 개선.
-- 학습률 α와 탐색 확률 ε가 Return, Q값 변화 및 수렴 과정에 미치는 영향 분석.
+- [`sarsa.ipynb`](7.%20Temporal%20Difference%20Method/sarsa.ipynb): On-policy SARSA 기반 GridWorld 학습
+- [`q_learning.ipynb`](7.%20Temporal%20Difference%20Method/q_learning.ipynb): Off-policy Q-Learning 기반 GridWorld 학습
+- [`sarsa_one_cell.ipynb`](7.%20Temporal%20Difference%20Method/sarsa_one_cell.ipynb) / [`q_learning_one_cell.ipynb`](7.%20Temporal%20Difference%20Method/q_learning_one_cell.ipynb): 학습률·탐색 확률 조합 실험
+- [`TD 실험 결과`](7.%20Temporal%20Difference%20Method/td_results): 학습 곡선, 히트맵 및 CSV
 
-### 실습 파일
+### Neural Network
 
-- [`mc_eval.ipynb`](./6.%20Monte%20Carlo%20Method/mc_eval.ipynb): 무작위 정책을 1,000 에피소드 평가.
-- [`mc_control_alpha.ipynb`](./6.%20Monte%20Carlo%20Method/mc_control_alpha.ipynb): α 변화에 따른 Return 및 Q값 갱신량 비교.
-- [`mc_control_epsilon.ipynb`](./6.%20Monte%20Carlo%20Method/mc_control_epsilon.ipynb): ε 변화에 따른 정책·Q값 및 학습 곡선 비교.
-- [`common/`](./6.%20Monte%20Carlo%20Method/common/): GridWorld 환경 및 렌더링 코드.
-- **실험 설정**: Control 10,000 에피소드, γ=0.9; α·ε별 결과 그래프 제공.
-- **과제·결과**: [`5주차 Homework.pdf`](./6.%20Monte%20Carlo%20Method/5주차%20Homework.pdf) / [`PPTX`](./6.%20Monte%20Carlo%20Method/5주차%20Homework.pptx).
+- [`dezero4.ipynb`](8.%20Neural%20Network/dezero4.ipynb): DeZero 기반 2계층 회귀 신경망 및 사인 함수 근사
+- [`실험 결과 및 과제 자료`](8.%20Neural%20Network)
 
-## 7. Temporal Difference Method
+### Deep Q-Network
 
-### Temporal Difference Learning
+- [`9. q_learning_nn.ipynb`](9.%20Deep%20Q-Network/9.%20q_learning_nn.ipynb): 신경망 기반 GridWorld Q-Learning 및 신경망 깊이·할인율·탐색 확률 실험
+- [`9. dqn2.ipynb`](9.%20Deep%20Q-Network/9.%20dqn2.ipynb): CartPole-v0 DQN 학습 및 하이퍼파라미터 비교
+- [`DQN 실험 결과`](9.%20Deep%20Q-Network/Q2_DQN_results): 학습 곡선, 파라미터별 비교, CSV 및 최적 정책 체크포인트
 
-- 환경과 상호작용하는 매 스텝에서 보상과 다음 상태의 추정 가치를 이용해 갱신하는 방법.
-- 부트스트래핑을 이용해 에피소드 종료 전에도 V(s) 또는 Q(s,a)를 학습.
+### Policy Based Method
 
-### SARSA / Q-Learning
+- [`actor_critic.ipynb`](10.%20Policy%20Based%20Method/actor_critic.ipynb): Actor-Critic 기반 MountainCar-v0 정책 학습
+- [`mountain_car.ipynb`](10.%20Policy%20Based%20Method/mountain_car.ipynb): Gymnasium MountainCar 환경 구현 코드
+- [`MountainCar_ActorCritic_Additional_Experiments.ipynb`](10.%20Policy%20Based%20Method/MountainCar_ActorCritic_Additional_Experiments.ipynb): 보상 설계, 할인율, Actor·Critic 학습률 및 체크포인트 추가 실험
+- [`Actor-Critic 실험 결과`](10.%20Policy%20Based%20Method/Data): 보상 비교, 평가 CSV 및 체크포인트
+- [`정책 히트맵`](10.%20Policy%20Based%20Method/MountainCar_Policy_Heatmap.png) / [`실행 영상`](10.%20Policy%20Based%20Method/MountainCar_ActorCritic-episode-0.mp4)
 
-- SARSA (On-policy): 실제로 선택한 다음 행동의 Q값을 이용해 학습.
-- Q-Learning (Off-policy): 다음 상태의 최대 Q값을 타깃으로 학습.
-- 학습률 α와 탐색 확률 ε 변화에 따른 정책·가치·수렴 특성 비교.
+### Final Project
 
-### 실습 파일
+- [`Project Presentation`](11%20Project/11.%20Project.pptx): 기말 프로젝트 발표 자료
+- [`Project Report`](11%20Project/Data/Project.pdf): 프로젝트 PDF 자료
+- [`Project Data`](11%20Project/Data): PPO Actor 및 제어 구조 도식, 듀얼 암 URDF 및 로봇 모델 자료
 
-- [`sarsa.ipynb`](./7.%20Temporal%20Difference%20Method/sarsa.ipynb): SARSA 기반 GridWorld 정책 학습.
-- [`q_learning.ipynb`](./7.%20Temporal%20Difference%20Method/q_learning.ipynb): Q-Learning 기반 GridWorld 정책 학습.
-- [`sarsa_one_cell.ipynb`](./7.%20Temporal%20Difference%20Method/sarsa_one_cell.ipynb) / [`q_learning_one_cell.ipynb`](./7.%20Temporal%20Difference%20Method/q_learning_one_cell.ipynb): α·ε 조합 실험과 학습 성능 그래프 자동 생성.
-- [`td_results/`](./7.%20Temporal%20Difference%20Method/td_results/): 학습 곡선, α·ε 히트맵, 원시·요약 CSV.
-- **평가 지표**: Return, Episode Steps, Success Rate, Greedy 정책 평가.
-- **실험 설정**: 기본 10,000 에피소드, 파라미터 실험 α={0.1, 0.3, 0.8}, ε={0.01, 0.1, 0.3, 0.5}, 난수 시드 5개.
-- **과제·결과**: [`7. Temporal Difference Method.pdf`](./7.%20Temporal%20Difference%20Method/7.%20Temporal%20Difference%20Method.pdf) 및 PPTX.
+## 4. Development Notes
 
-## 8. Neural Network
-
-### Neural Network / DeZero
-
-- 신경망의 순전파·역전파와 SGD 기반 매개변수 갱신 학습.
-- DeZero `Model`, `Linear`, `sigmoid`, MSE 손실 함수로 2계층 회귀 모델 구현.
-
-### 실습 파일
-
-- [`dezero4.ipynb`](./8.%20Neural%20Network/dezero4.ipynb): sin(2πx), sin(6πx) 데이터를 학습하고 예측 곡선 시각화.
-- **실험 설정**: 은닉 뉴런 10개, 학습률 0.2, 10,000회 갱신.
-- **과제 자료**: [`8. Neural Network.pptx`](./8.%20Neural%20Network/8.%20Neural%20Network.pptx).
-
-## 실행 환경 및 참고사항
-
-- **환경**: Python 3, Jupyter Notebook, NumPy, Matplotlib.
-- **추가 라이브러리**: TD 파라미터 실험에 Pandas, 신경망 실습에 DeZero 사용.
-- **실행**: 각 단원 폴더에서 Notebook을 열어 실행하며, DP·MC·TD는 해당 단원의 `common/` 폴더를 함께 사용.
-- **자료 템플릿**: [`n주차 Homework.pptx`](./n주차%20Homework.pptx).
-- **확인 사항**: 2단원 `bandit_avg.ipynb`, `non_stationary.ipynb`는 저장소에 없는 `bandit.py`를 import하므로 실행 전 모듈 준비 필요.
-- **실험 해석**: `bandit_avg.ipynb`는 각 반복 실행에서 ε를 다시 무작위 선택하므로, 그래프를 고정 ε별 결과로 해석할 때 주의 필요.
-- **미구현 파일**: 6단원 `mc_eval.py`, `mc_control.py`는 빈 파일이며 실습 구현은 Notebook에 포함.
+- Python, Jupyter Notebook, NumPy, pandas, Matplotlib, DeZero 및 Gymnasium 라이브러리 필요
+- GridWorld 실습에는 각 단원에 포함된 `common/` 모듈 필요
+- CartPole-v0 및 MountainCar-v0의 실행·영상 저장에는 환경 버전에 맞는 추가 패키지가 필요할 수 있음
+- `bandit_avg.ipynb`, `non_stationary.ipynb` 실행 시 별도 `bandit.py` 모듈 필요
+- `mc_eval.py`, `mc_control.py`는 빈 파일이며 구현은 해당 Notebook에 포함
+- 단일 시드 실험은 일반적인 성능 우위를 확정하기 어려우므로 반복 평가 필요
+- 개발 당시의 실습용 소스코드로, 최신 라이브러리 환경에서는 일부 수정이 필요할 수 있음
